@@ -1,6 +1,7 @@
-module example/web-service-gin
+// go.mod
+module web-service-gin
 
-go 1.25.1
+go 1.23.0
 
 require github.com/gin-gonic/gin v1.11.0
 
