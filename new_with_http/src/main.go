@@ -10,16 +10,24 @@ import (
 )
 
 func main() {
-	// router := gin.Default()
+
+	mux := http.NewServeMux()
+
 	err := godotenv.Load(".env.development")
 	if err != nil {
 		log.Fatalf("Error loading .env file: %s", err)
 	}
 	appPort := os.Getenv("APP_PORT")
-	// Setup all routes
-	// routes.SetupRoutes(router)
+	 
+	handler := func(res http.ResponseWriter, req *http.Request) {
+ 	log.Println(res, "Marhaba Misterr Wick 🧘🏽🧘🏽🧘🏽") // Respond with "Hello, World!"
+ 	};
 
-	// router.Run("localhost:" + appPort)
+ 	// Register the handler function with the default ServeMux
+ 	mux.HandleFunc("/", handler);
 
-	log.Fatal(http.ListenAndServe(":"+appPort, nil))
+	log.Println("Starting server on port", appPort);
+	
+	http.ListenAndServe(":"+appPort, mux);
 }
+
